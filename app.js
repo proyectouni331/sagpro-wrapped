@@ -10,13 +10,13 @@
   
   
   const CATEGORY_STATS = [
-    { name: 'UI / UX y Temas', count: 201 },
-    { name: 'Docentes y Auth', count: 69 },
-    { name: 'Validación y QA', count: 65 },
-    { name: 'Planificaciones', count: 56 },
-    { name: 'Mallas y UC', count: 49 },
-    { name: 'Exportación y Git', count: 42 },
-    { name: 'Horarios y Aulas', count: 40 }
+    { name: 'UI / UX y Temas', count: 213 },
+    { name: 'Docentes y Auth', count: 78 },
+    { name: 'Validación y QA', count: 73 },
+    { name: 'Planificaciones', count: 64 },
+    { name: 'Mallas y UC', count: 59 },
+    { name: 'Exportación y Git', count: 52 },
+    { name: 'Horarios y Aulas', count: 43 }
   ];
 
   
@@ -41,9 +41,9 @@
 
   
   const HOURLY_COUNTS = [
-    16, 5, 0, 0, 0, 0, 0, 5,
-    18, 21, 12, 18, 14, 16, 6, 10,
-    12, 13, 12, 14, 24, 33, 29, 24
+    20, 7, 1, 0, 0, 0, 0, 8,
+    24, 27, 17, 24, 15, 16, 6, 17,
+    12, 16, 14, 14, 27, 36, 34, 27
   ];
 
   
@@ -62,11 +62,11 @@
 
   
   const TOP_5_PROMPTS = [
-    { id: 'p1', title: 'UI Minimalista sin Ruido', subtitle: 'UI / UX y Temas · 201 menciones', code: 'UI', bg: '#f3a9a1' },
-    { id: 'p8', title: 'Verificación por Correo SMTP', subtitle: 'Docentes y Auth · 69 menciones', code: 'DA', bg: '#f4b2d4' },
-    { id: 'p4', title: 'Validaciones en Línea & QA', subtitle: 'Validación y QA · 65 menciones', code: 'QA', bg: '#f7d589' },
-    { id: 'p5', title: 'Planificaciones 4×25% y Catálogos', subtitle: 'Planificaciones · 56 menciones', code: 'PL', bg: '#aba8f8' },
-    { id: 'p2', title: 'Mallas de Gaceta y No Duplicidad', subtitle: 'Mallas y UC · 49 menciones', code: 'MC', bg: '#a9f093' }
+    { id: 'p1', title: 'UI Minimalista sin Ruido', subtitle: 'UI / UX y Temas · 213 menciones', code: 'UI', bg: '#f3a9a1' },
+    { id: 'p8', title: 'Verificación por Correo SMTP', subtitle: 'Docentes y Auth · 78 menciones', code: 'DA', bg: '#f4b2d4' },
+    { id: 'p4', title: 'Validaciones en Línea & QA', subtitle: 'Validación y QA · 73 menciones', code: 'QA', bg: '#f7d589' },
+    { id: 'p5', title: 'Planificaciones 4×25% y Catálogos', subtitle: 'Planificaciones · 64 menciones', code: 'PL', bg: '#aba8f8' },
+    { id: 'p2', title: 'Mallas de Gaceta y No Duplicidad', subtitle: 'Mallas y UC · 59 menciones', code: 'MC', bg: '#a9f093' }
   ];
 
   
@@ -345,6 +345,61 @@
       description: 'Aporte de Zalex: verifica cambios subidos a GitHub y actualiza la versión vigente del informe en Google Drive.',
       realPrompt: 'Usa el plugin de Google Drive para actualizar la nueva versión del archivo Informe_de_Proyecto_Actual.docx existente en Drive (reemplazando el contenido del archivo actual...)',
       templatePrompt: 'Verifica los cambios recientes en [repositorio_o_rama] y actualiza la versión vigente de [archivo_documento] en Google Drive conservando el archivo existente.'
+    },
+    {
+      id: 'p26',
+      title: 'Manual de Instalación (solo lectura)',
+      category: 'Exportación y Git',
+      rgb: '184, 242, 138',
+      date: '28 Dic 2026',
+      tool: 'Antigravity',
+      description: 'Aporte de Gino: actualiza el manual de instalación leyendo el código real de SAGPRO, sin modificar el sistema ni hacer push a GitHub.',
+      realPrompt: 'necesito que este manual lo actualices [...] por favor no modifiques nada del sistema simplemente agarra datos del sistema y actulizas el informe, no hace nada que subas ningun cambio al git hub [...] que lo pueda entender cualquier tipo de persona (profesor, coordinador y administrativo)',
+      templatePrompt: 'Actualiza el [TIPO_DOCUMENTO] extrayendo únicamente la información real del sistema [NOMBRE_PROYECTO]. No modifiques ningún archivo del proyecto ni realices commits o push en GitHub; edita exclusivamente el documento de salida. Asegúrate de no recortar información técnica y de que sea comprensible para [ROLES_DESTINO].'
+    },
+    {
+      id: 'p27',
+      title: 'Manual de Instalación DOCX con Capturas',
+      category: 'Exportación y Git',
+      rgb: '184, 242, 138',
+      date: '23 Nov 2026',
+      tool: 'Antigravity',
+      description: 'Aporte de Gino: genera un manual de instalación independiente en Word (.docx) con portada minimalista y capturas paso a paso.',
+      realPrompt: 'necesito que hagas un manual de instalacion aparte [...] lo vas a rellenar con los datos del sistema sagpro [...] en formato word que ese formato es docx, la portada contiene nada mas el nombre del sistema y el nombre del manual [...] agrega capturas de pantalla de cada proceso',
+      templatePrompt: 'Genera un manual de instalación independiente en formato [FORMATO] para el sistema [NOMBRE_PROYECTO] tomando como referencia la estructura adjunta. Mantén en la portada únicamente el nombre del sistema y el título del manual, e incluye capturas de pantalla paso a paso y explicaciones claras de cada programa requerido.'
+    },
+    {
+      id: 'p28',
+      title: 'Planificación de Adiestramiento (4 Semanas)',
+      category: 'Planificaciones',
+      rgb: '171, 168, 248',
+      date: '27 Nov 2026',
+      tool: 'Antigravity',
+      description: 'Aporte de Gino: reorganiza la capacitación en 4 semanas (dos clases semanales) en DOCX sin alterar datos institucionales.',
+      realPrompt: 'necesito que esta planificacion de adiestramiento la hagas pero con cuatro semanas [...] en cada semana se dan dos clases por eso tienes que especificar en el cuadro lateral izquierdo la semana y los dos dias [...] formato docx y que me lo entregues descomprimido',
+      templatePrompt: 'Reestructura esta planificación de adiestramiento en [N_SEMANAS] semanas comenzando en [FECHA_INICIO] y continuando desde [FECHA_CONTINUACION]. Indica en la columna lateral izquierda la semana y los [N_DIAS] días de clase seleccionados. Entrega el resultado en formato [FORMATO] sin alterar los datos fijos de sección, tutor, trayecto, unidad curricular ni objetivo.'
+    },
+    {
+      id: 'p29',
+      title: 'Diagrama de Componentes (3 Capas XML)',
+      category: 'Exportación y Git',
+      rgb: '184, 242, 138',
+      date: '07 Nov 2026',
+      tool: 'Antigravity',
+      description: 'Aporte de Gino: actualiza las capas de interfaz, negocio y datos en un solo diagrama XML depurando elementos obsoletos.',
+      realPrompt: 'Diagrama de Componentes y necesito que la capa de interfaz la actualices con los datos que te di, también necesito que cambies la capa de negocio y la capa de datos [...] en un solo diagrama en formato XML [...] lo que veas que ya no va en el diagrama, lo quitas.',
+      templatePrompt: 'Actualiza el Diagrama de Componentes adjunto modificando únicamente las capas de [CAPAS] con base en los requerimientos vigentes. Entrega un solo diagrama en formato [FORMATO] respetando la estructura visual de referencia y eliminando los módulos obsoletos que ya no correspondan.'
+    },
+    {
+      id: 'p30',
+      title: 'Explicación Accesible de Transacciones',
+      category: 'Docentes y Auth',
+      rgb: '244, 178, 212',
+      date: '25 Nov 2026',
+      tool: 'Antigravity',
+      description: 'Aporte de Gino: pide una explicación clara de transacciones, seguridad y vistas públicas de SAGPRO para la defensa.',
+      realPrompt: 'necesito que me expliques cual es la transaccion que tenemos en el codigo del sistema, no se mucho del tema, pero entrando en como funciona un sistema con la seguridad, con las vistas hacia el publico, explicame que transacciones tenemos nosotros en nuestro sistema',
+      templatePrompt: 'Explica en lenguaje claro y accesible qué transacciones existen en el código de [NOMBRE_PROYECTO], cómo protegen la integridad y seguridad de los datos y cómo interactúan con las vistas públicas del sistema.'
     }
   ];
 

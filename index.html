@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SAGPRO Prompts Wrapped 2026</title>
+  <meta name="description" content="Recorrido interactivo estilo Wrapped y biblioteca de los prompts reales más utilizados en SAGPRO.">
+  <link rel="icon" type="image/png" href="assets/logocoord.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-slide="0" data-theme="cover">
+  <a href="#stage" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Ambient desktop backdrop matching active slide accent -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="topbar" aria-label="Controles principales">
+    <button type="button" class="brand-chip" id="btnHome" aria-label="Volver a la portada">
+      <span class="logo-ring logo-ring--sm">
+        <img src="assets/logocoord.png" alt="Logo SAGPRO">
+      </span>
+      <span class="brand-chip-text">SAGPRO</span>
+      <span class="brand-chip-sub">WRAPPED 2026</span>
+    </button>
+
+    <div class="topbar-actions">
+      <button type="button" class="util-btn" id="btnLabToggle" aria-label="Laboratorio" aria-pressed="false" title="Laboratorio didáctico">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"></path>
+          <path d="M8.5 14h7"></path>
+        </svg>
+        <span>Laboratorio</span>
+      </button>
+
+      <button type="button" class="util-btn" id="btnLibraryToggle" aria-label="Biblioteca" aria-pressed="false" title="Biblioteca de prompts">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span id="libraryToggleLabel">Biblioteca</span>
+      </button>
+
+      <button type="button" class="util-btn util-btn--icon" id="btnAudio" aria-label="Activar música" aria-pressed="false" title="Música (M)">
+        <svg id="iconAudioOff" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="iconAudioOn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="util-btn util-btn--icon" id="btnPlayPause" aria-label="Reproducir avance automático" aria-pressed="false" title="Reproducir / Pausar (Espacio)">
+        <svg id="iconPlay" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+        <svg id="iconPause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" hidden aria-hidden="true">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="util-btn util-btn--icon btn-widescreen" id="btnWidescreen" aria-label="Modo pantalla completa horizontal" aria-pressed="false" title="Pantalla completa horizontal (F)">
+        <svg id="iconExpand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+        </svg>
+        <svg id="iconCompress" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+          <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="util-btn util-btn--icon" id="btnShare" aria-label="Compartir y código QR" title="Compartir / QR">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+          <path d="M14 14h3v3h-3zM20 14h1v1h-1zM14 20h1v1h-1zM18 18h3v3h-3z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main id="stage" class="stage" tabindex="-1">
+    <button type="button" class="side-arrow side-arrow--prev" id="btnPrev" aria-label="Historia anterior">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+
+    <!-- 9:16 Story Shell -->
+    <section class="story-shell" id="storyShell" aria-roledescription="carrusel" aria-label="Historias de SAGPRO Prompts Wrapped">
+      <div class="aurora" aria-hidden="true">
+        <div class="aurora-blob aurora-blob--a"></div>
+        <div class="aurora-blob aurora-blob--b"></div>
+        <div class="aurora-blob aurora-blob--c"></div>
+        <div class="aurora-ring"></div>
+      </div>
+
+      <div class="grain" aria-hidden="true"></div>
+      <img class="story-watermark" src="assets/logocoord.png" alt="" aria-hidden="true">
+
+      <div class="progress-rail" id="progressRail" role="tablist" aria-label="Progreso de historias"></div>
+
+      <button type="button" class="tap-zone tap-zone--prev" id="tapPrev" aria-label="Anterior" tabindex="-1"></button>
+      <button type="button" class="tap-zone tap-zone--next" id="tapNext" aria-label="Siguiente" tabindex="-1"></button>
+
+      <div class="slides-viewport" id="slidesViewport" aria-live="polite">
+
+        <!-- SLIDE 0: COVER -->
+        <article class="slide is-active" data-index="0" data-theme="cover" aria-label="Portada">
+          <div class="slide-inner slide-inner--center">
+            <span class="logo-ring logo-ring--hero">
+              <img src="assets/logocoord.png" alt="Logo SAGPRO">
+            </span>
+            <h1 class="hero-title">
+              SAGPRO<br>
+              <span>Prompts</span><br>
+              Wrapped
+            </h1>
+            <p class="hero-year">2026</p>
+            <p class="body-copy">
+              Los prompts reales que más usamos para diseñar, programar y mejorar nuestro sistema académico.
+            </p>
+            <div class="slide-cta-row">
+              <button type="button" class="cta-primary" data-go="1">
+                Empezar recorrido
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <button type="button" class="cta-ghost" data-go="library">
+                Ver biblioteca
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 1: FIRST PROMPT (Adapted from Figma Story/first-song 9:14) -->
+        <article class="slide" data-index="1" data-theme="sky" aria-label="Primer prompt">
+          <div class="slide-inner slide-inner--center">
+            <p class="stat-sublabel">Donde empezó todo</p>
+            <h2 class="stat-label">Tu Primer Prompt</h2>
+            <p class="date-stamp">31 Ago 2026 · 8:00 PM</p>
+            <blockquote class="first-quote">
+              “I don’t want you to delete or erase anything that I already have...”
+            </blockquote>
+            <p class="body-copy">
+              Antes de migrar a Laravel, tu primera regla fue clara: <strong>no borrar nada</strong> mientras integrabas el proyecto.
+            </p>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: VOLUME (Adapted from Figma Story/listening-age 9:2) -->
+        <article class="slide" data-index="2" data-theme="lilac" aria-label="Volumen de prompts">
+          <div class="slide-inner slide-inner--center">
+            <h2 class="stat-label">Prompts registrados</h2>
+            <p class="mega-number" data-count="408">408</p>
+            <p class="body-copy body-copy--lg">
+              En <strong>27 sesiones</strong> reales de trabajo sobre SAGPRO entre agosto y diciembre de 2026.
+            </p>
+            <p class="micro-note">Incluye aportes del equipo (302 + 106 prompts únicos).</p>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: WORDS WRITTEN (Adapted from Figma Story/minutes 9:4) -->
+        <article class="slide" data-index="3" data-theme="mint" aria-label="Palabras escritas">
+          <div class="slide-inner slide-inner--center">
+            <h2 class="stat-label">Palabras escritas</h2>
+            <p class="mega-number mega-number--words" data-count="11223">11223</p>
+            <p class="body-copy body-copy--lg">
+              Un promedio de <strong>37 palabras</strong> por prompt — equivalente a unas <strong>22 páginas</strong> de texto.
+            </p>
+            <div class="inline-stat-pair">
+              <div>
+                <strong>22</strong>
+                <span>Páginas aprox.</span>
+              </div>
+              <div>
+                <strong>37.2</strong>
+                <span>Palabras / prompt</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: EVOLUTION TIMELINE (Adapted from Figma Story/my-2025..2020) -->
+        <article class="slide" data-index="4" data-theme="amber" aria-label="Tu evolución 2026">
+          <div class="slide-inner slide-inner--left">
+            <h2 class="stat-label stat-label--center">Tu 2026 por Meses</h2>
+            <div class="month-chart month-chart--5" role="img" aria-label="Prompts por mes: Agosto 9, Septiembre 23, Octubre 93, Noviembre 217, Diciembre 66">
+              <div class="month-bar-col">
+                <span class="month-val">9</span>
+                <div class="month-track"><div class="month-fill" style="--h: 5%"></div></div>
+                <span class="month-name">Ago</span>
+              </div>
+              <div class="month-bar-col">
+                <span class="month-val">23</span>
+                <div class="month-track"><div class="month-fill" style="--h: 11%"></div></div>
+                <span class="month-name">Sep</span>
+              </div>
+              <div class="month-bar-col">
+                <span class="month-val">93</span>
+                <div class="month-track"><div class="month-fill" style="--h: 43%"></div></div>
+                <span class="month-name">Oct</span>
+              </div>
+              <div class="month-bar-col is-peak">
+                <span class="month-val">217</span>
+                <div class="month-track"><div class="month-fill" style="--h: 100%"></div></div>
+                <span class="month-name">Nov</span>
+              </div>
+              <div class="month-bar-col">
+                <span class="month-val">66</span>
+                <div class="month-track"><div class="month-fill" style="--h: 30%"></div></div>
+                <span class="month-name">Dic</span>
+              </div>
+            </div>
+            <ul class="era-list">
+              <li><span>Ago</span>Primer contacto y auditoría inicial</li>
+              <li><span>Oct</span>Migración completa a Laravel 12</li>
+              <li><span>Nov</span>Pico de mallas, UML, aularios y QA (217)</li>
+              <li><span>Dic</span>Minimalismo, trazabilidad y temas</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: PEAK HOUR & RECORD DAY (Adapted from Figma Story/listening-place 10:74) -->
+        <article class="slide" data-index="5" data-theme="sky" aria-label="Horario más activo">
+          <div class="slide-inner slide-inner--center">
+            <p class="stat-sublabel">Modo de trabajo</p>
+            <h2 class="archetype-title archetype-title--sm">Nocturno</h2>
+            <p class="mega-number mega-number--time">21:00</p>
+            <p class="body-copy">
+              Tu hora pico (<strong>33 prompts</strong>). El <strong>43%</strong> de tus prompts ocurren entre las 8:00 PM y la 1:59 AM.
+            </p>
+            <div class="hour-strip" id="hourStrip" role="img" aria-label="Distribución de actividad por hora del día"></div>
+            <div class="inline-stat-pair">
+              <div>
+                <strong>Sábado</strong>
+                <span>Día favorito (98)</span>
+              </div>
+              <div>
+                <strong>31 Oct</strong>
+                <span>Día récord (44)</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 6: TOP 5 PROMPTS (Adapted from Figma Story/top-songs 9:17) -->
+        <article class="slide" data-index="6" data-theme="coral" aria-label="Top 5 prompts más utilizados">
+          <div class="slide-inner slide-inner--left">
+            <h2 class="stat-label stat-label--center">Top 5 Prompts</h2>
+            <ol class="top-list" id="top5List"></ol>
+            <p class="micro-note micro-note--center">Toca cualquiera para abrir su plantilla y copiarla.</p>
+          </div>
+        </article>
+
+        <!-- SLIDE 7: TOP #1 PROMPT (Adapted from Figma Story/top-song 9:24) -->
+        <article class="slide" data-index="7" data-theme="coral" aria-label="Prompt número 1">
+          <div class="slide-inner slide-inner--center">
+            <div class="top-art-card" aria-hidden="true">
+              <div class="top-art-inner">
+                <span class="art-kicker">REGLA #1 DEL EQUIPO</span>
+                <span class="art-word">NO<br>BADGES.</span>
+                <span class="art-sub">Simple · Minimalista · Claro</span>
+              </div>
+            </div>
+            <p class="stat-sublabel">Prompt #1</p>
+            <h2 class="top-song-title">UI Minimalista sin Ruido</h2>
+            <p class="top-song-meta">UI / UX y Temas · /ui-ux-pro-max</p>
+            <p class="stat-sublabel stat-sublabel--spaced">Menciones en categoría</p>
+            <p class="sub-number" data-count="201">201</p>
+            <button type="button" class="cta-primary cta-primary--compact" id="btnCopyTop1">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copiar plantilla #1</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- SLIDE 8: TOP 5 MODULES (Adapted from Figma Story/top-albums 9:27) -->
+        <article class="slide" data-index="8" data-theme="mint" aria-label="Top módulos de SAGPRO">
+          <div class="slide-inner slide-inner--left">
+            <h2 class="stat-label stat-label--center">Top Módulos</h2>
+            <ol class="album-list" id="topModulesList"></ol>
+            <p class="micro-note micro-note--center">Dónde se concentraron tus conversaciones.</p>
+          </div>
+        </article>
+
+        <!-- SLIDE 9: TOP TOOLS (Exact adaptation of Figma Story/top-albums with real app icons) -->
+        <article class="slide" data-index="9" data-theme="lilac" aria-label="Tus herramientas más usadas">
+          <div class="slide-inner slide-inner--left albums-layout">
+            <h2 class="stat-label stat-label--center">Tus Herramientas</h2>
+            <div class="album-collage" aria-hidden="true">
+              <div class="collage-card collage-1">
+                <img src="assets/tools/xampp.svg" alt="">
+              </div>
+              <div class="collage-card collage-2">
+                <img src="assets/tools/sublime.png" alt="">
+              </div>
+              <div class="collage-card collage-3">
+                <img src="assets/tools/antigravity.png" alt="">
+              </div>
+              <div class="collage-card collage-4">
+                <img src="assets/tools/docs.png" alt="">
+              </div>
+              <div class="collage-card collage-5">
+                <img src="assets/tools/whatsapp.png" alt="">
+              </div>
+            </div>
+            <ol class="albums-clean-list" id="topToolsList"></ol>
+            <p class="micro-note micro-note--center">Orden por impacto y uso diario de todo el equipo.</p>
+          </div>
+        </article>
+
+        <!-- SLIDE 10: OBSESSIONS / WORD FREQUENCY (Adapted from Figma Story/sound-status 10:72) -->
+        <article class="slide" data-index="10" data-theme="rose" aria-label="Tus palabras más repetidas">
+          <div class="slide-inner slide-inner--center">
+            <p class="stat-sublabel">Tus obsesiones</p>
+            <h2 class="stat-label">Lo que más pediste</h2>
+            <div class="obsession-cloud" id="obsessionCloud"></div>
+            <p class="micro-note">Frecuencia real en prompts únicos de SAGPRO.</p>
+          </div>
+        </article>
+
+        <!-- SLIDE 11: MARATHON PROMPT (Adapted from Figma Story/connected 10:78) -->
+        <article class="slide" data-index="11" data-theme="amber" aria-label="El prompt más largo">
+          <div class="slide-inner slide-inner--center">
+            <p class="stat-sublabel">Prompt Maratón</p>
+            <p class="mega-number mega-number--compact" data-count="481">481</p>
+            <p class="hero-unit">palabras en un solo mensaje</p>
+            <p class="date-stamp date-stamp--subtle">01 Nov 2026 · 2,771 caracteres</p>
+            <p class="body-copy">
+              El prompt más detallado del año: especificar el cambio completo de <strong>cédula y validación de RIF</strong> en el módulo de profesores.
+            </p>
+            <button type="button" class="cta-ghost" data-open-prompt="p11">
+              Ver en la biblioteca
+            </button>
+          </div>
+        </article>
+
+        <!-- SLIDE 12: CATEGORIES RANKING (Adapted from Figma Story/top-genres 9:6) -->
+        <article class="slide" data-index="12" data-theme="lilac" aria-label="Categorías más utilizadas">
+          <div class="slide-inner slide-inner--left">
+            <h2 class="stat-label stat-label--center">Top Categorías</h2>
+            <div class="genre-bars" id="genreBars"></div>
+            <p class="micro-note micro-note--center">Menciones temáticas sobre los 408 prompts del equipo.</p>
+          </div>
+        </article>
+
+        <!-- SLIDE 13: PROMPT TWIN (Exact adaptation of Figma Story/audio-twin) -->
+        <article class="slide" data-index="13" data-theme="mint" aria-label="Tu Prompt Twin">
+          <div class="twin-horizon" aria-hidden="true"></div>
+          <div class="slide-inner slide-inner--center twin-layout">
+            <div class="twin-orb" aria-hidden="true">
+              <div class="twin-orb-ring"></div>
+              <div class="twin-orb-core">
+                <svg viewBox="0 0 88 54" width="66" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 26C16 14 28 7 44 7C60 7 72 14 72 26" stroke="#f7d589" stroke-width="2.6" stroke-linecap="round"/>
+                  <rect x="9" y="24" width="7" height="14" rx="3.5" fill="#f3a9a1"/>
+                  <rect x="72" y="24" width="7" height="14" rx="3.5" fill="#8fd9f9"/>
+                  <circle cx="34" cy="31" r="15" stroke="#f3a9a1" stroke-width="2.4"/>
+                  <circle cx="54" cy="31" r="15" stroke="#a9f093" stroke-width="2.4"/>
+                  <circle cx="29" cy="28" r="2" fill="#f5f5f7"/>
+                  <circle cx="39" cy="28" r="2" fill="#f5f5f7"/>
+                  <path d="M29 34C31 37 37 37 39 34" stroke="#f5f5f7" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="49" cy="28" r="2" fill="#f5f5f7"/>
+                  <circle cx="59" cy="28" r="2" fill="#f5f5f7"/>
+                  <path d="M49 34C51 37 57 37 59 34" stroke="#f5f5f7" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <h2 class="twin-title">Tu Prompt Twin</h2>
+
+            <div class="twin-location">
+              <span class="twin-kicker">Perfil más cercano a ti</span>
+              <strong class="twin-place">Arquitecto Nocturno</strong>
+            </div>
+
+            <div class="twin-grid">
+              <div>
+                <span class="twin-kicker">Prompts</span>
+                <strong>408</strong>
+              </div>
+              <div>
+                <span class="twin-kicker">Estilo</span>
+                <strong>Sin badges</strong>
+              </div>
+              <div>
+                <span class="twin-kicker">Suele usar IA</span>
+                <strong>21:00 Noche</strong>
+              </div>
+              <div>
+                <span class="twin-kicker">Empezó en</span>
+                <strong>Ago 2026</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 14: EDITORIAL RECAP (Adapted from Figma Story/summary-overview 10:84) -->
+        <article class="slide" data-index="14" data-theme="rose" aria-label="Resumen 2026">
+          <div class="slide-inner slide-inner--left recap-layout">
+            <h2 class="stat-label stat-label--center">Tu 2026 en Resumen</h2>
+
+            <div class="recap-hero-row">
+              <div>
+                <strong class="recap-big" data-count="408">408</strong>
+                <span class="recap-caption">Prompts</span>
+              </div>
+              <div class="recap-divider-v" aria-hidden="true"></div>
+              <div>
+                <strong class="recap-big" data-count="27">27</strong>
+                <span class="recap-caption">Sesiones</span>
+              </div>
+            </div>
+
+            <div class="recap-rule" aria-hidden="true"></div>
+
+            <div class="recap-cols">
+              <div>
+                <span class="recap-kicker">Top Prompts</span>
+                <ol class="recap-list">
+                  <li><span>1</span>UI minimalista</li>
+                  <li><span>2</span>Mallas y UC</li>
+                  <li><span>3</span>Aularios reales</li>
+                  <li><span>4</span>Validación y QA</li>
+                  <li><span>5</span>Planif. 4×25%</li>
+                </ol>
+              </div>
+              <div>
+                <span class="recap-kicker">Top Categorías</span>
+                <ol class="recap-list">
+                  <li><span>1</span>UI / UX y Temas</li>
+                  <li><span>2</span>Docentes y Auth</li>
+                  <li><span>3</span>Validación y QA</li>
+                  <li><span>4</span>Mallas y UC</li>
+                  <li><span>5</span>Planificaciones</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="recap-rule" aria-hidden="true"></div>
+
+            <div class="recap-foot-row">
+              <div>
+                <span class="recap-kicker">Mes pico</span>
+                <strong class="recap-foot-val">Noviembre</strong>
+              </div>
+              <div>
+                <span class="recap-kicker">Horario</span>
+                <strong class="recap-foot-val">21:00 Noct.</strong>
+              </div>
+            </div>
+
+            <div class="slide-cta-row">
+              <button type="button" class="cta-primary" data-go="library">
+                Abrir biblioteca (25)
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <button type="button" class="cta-ghost" id="btnDownloadSummary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Descargar PNG
+              </button>
+              <button type="button" class="cta-ghost" data-go="lab">
+                Jugar
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Reusable Story Footer -->
+      <footer class="story-footer">
+        <span class="logo-ring" aria-hidden="true">
+          <img src="assets/logocoord.png" alt="">
+        </span>
+        <span class="footer-brand">SAGPRO · PROMPTS WRAPPED</span>
+      </footer>
+    </section>
+
+    <button type="button" class="side-arrow side-arrow--next" id="btnNext" aria-label="Siguiente historia">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+
+    <!-- LIBRARY VIEW -->
+    <section class="library-shell" id="libraryShell" hidden aria-label="Biblioteca social de prompts">
+      <div class="library-hero">
+        <div class="aurora aurora--library" aria-hidden="true">
+          <div class="aurora-blob aurora-blob--a"></div>
+          <div class="aurora-blob aurora-blob--b"></div>
+        </div>
+        <div class="library-hero-inner">
+          <div class="hero-brand-row">
+            <span class="logo-ring logo-ring--section">
+              <img src="assets/logocoord.png" alt="Logo SAGPRO">
+            </span>
+            <div>
+              <h2 class="library-title">Prompts reales de SAGPRO</h2>
+              <p class="library-subtitle">
+                Cada ficha combina el <strong>prompt real</strong> usado en nuestras sesiones con su <strong>plantilla reutilizable</strong> lista para copiar y adaptar a cualquier proyecto.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="cta-ghost" id="btnBackToStories">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            Volver al Wrapped
+          </button>
+        </div>
+
+        <div class="library-controls">
+          <div class="search-row">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Buscar por módulo, técnica o palabra clave..." aria-label="Buscar prompts">
+            </div>
+            <button type="button" class="cta-ghost random-btn" id="btnRandomPrompt">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              Prompt al azar
+            </button>
+          </div>
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filtrar por categoría"></div>
+        </div>
+      </div>
+
+      <div class="library-meta">
+        <span id="resultsCount">Mostrando 20 prompts</span>
+      </div>
+
+      <div class="prompts-grid" id="promptsGrid"></div>
+
+      <footer class="library-footer">
+        <div class="library-footer-brand">
+          <span class="logo-ring logo-ring--sm">
+            <img src="assets/logocoord.png" alt="Logo SAGPRO">
+          </span>
+          <span>SAGPRO · PNF Mecánica</span>
+        </div>
+        <p class="micro-note">Métricas extraídas de 24 sesiones reales de desarrollo (Ago – Dic 2026).</p>
+      </footer>
+    </section>
+
+    <!-- DIDACTIC LAB VIEW (Quiz + Prompt Builder + Prompt Anatomy) -->
+    <section class="library-shell lab-shell" id="labShell" hidden aria-label="Laboratorio didáctico de prompts">
+      <div class="library-hero">
+        <div class="aurora aurora--library" aria-hidden="true">
+          <div class="aurora-blob aurora-blob--a"></div>
+          <div class="aurora-blob aurora-blob--b"></div>
+        </div>
+        <div class="library-hero-inner">
+          <div class="hero-brand-row">
+            <span class="logo-ring logo-ring--section">
+              <img src="assets/logocoord.png" alt="Logo SAGPRO">
+            </span>
+            <div>
+              <h2 class="library-title">Laboratorio de Prompts</h2>
+              <p class="library-subtitle">
+                Aprende jugando cómo mejorar un prompt real: pon a prueba tu ojo en el quiz, construye el tuyo en vivo y descubre la anatomía que más resultados da.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="cta-ghost" id="btnLabBack">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            Volver al Wrapped
+          </button>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Actividades didácticas">
+          <button type="button" class="filter-tab lab-tab" role="tab" aria-selected="true" data-lab-tab="quiz">Quiz: ¿Débil o Poderoso?</button>
+          <button type="button" class="filter-tab lab-tab" role="tab" aria-selected="false" data-lab-tab="builder">Constructor en Vivo</button>
+          <button type="button" class="filter-tab lab-tab" role="tab" aria-selected="false" data-lab-tab="anatomy">Anatomía del Prompt</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: QUIZ -->
+      <div class="lab-panel" id="labPanelQuiz" role="tabpanel">
+        <div class="quiz-card" id="quizCard"></div>
+      </div>
+
+      <!-- TAB 2: PROMPT BUILDER -->
+      <div class="lab-panel" id="labPanelBuilder" role="tabpanel" hidden>
+        <div class="builder-grid">
+          <div class="builder-controls">
+            <div class="builder-field">
+              <label for="bRole">1. Rol que debe asumir la IA</label>
+              <select id="bRole">
+                <option value="coordinador académico experto en PNF">Coordinador académico</option>
+                <option value="desarrollador senior en Laravel 12 y MySQL">Desarrollador Laravel 12</option>
+                <option value="diseñador UI/UX enfocado en interfaces minimalistas">Diseñador UI / UX</option>
+                <option value="auditor de calidad (QA) especializado en pruebas funcionales">Auditor QA</option>
+              </select>
+            </div>
+
+            <div class="builder-field">
+              <label for="bModule">2. Módulo o tema</label>
+              <select id="bModule">
+                <option value="Mallas y Unidades Curriculares">Mallas y Unidades Curriculares</option>
+                <option value="Planificaciones (4 cortes × 25%)">Planificaciones (4 cortes × 25%)</option>
+                <option value="Horarios y Aularios">Horarios y Aularios</option>
+                <option value="Docentes, Autenticación y Correo SMTP">Docentes y Autenticación</option>
+                <option value="Dashboard y Temas adaptativos">Dashboard y Temas</option>
+              </select>
+            </div>
+
+            <div class="builder-field">
+              <label for="bGoal">3. ¿Qué necesitas lograr?</label>
+              <input type="text" id="bGoal" value="validar datos y detectar casos donde el usuario pueda equivocarse" placeholder="Ej. simplificar la tabla principal...">
+            </div>
+
+            <div class="builder-field">
+              <span class="builder-label">4. Restricciones clave (elige una o varias)</span>
+              <div class="constraint-grid" id="bConstraints">
+                <button type="button" class="constraint-chip is-selected" data-val="sin badges decorativos ni textos innecesarios">Minimalista / sin relleno</button>
+                <button type="button" class="constraint-chip is-selected" data-val="sin romper rutas ni borrar datos existentes">No borrar / no romper rutas</button>
+                <button type="button" class="constraint-chip" data-val="respetando el patrón MVC puro (sin consultas SQL en controladores)">Respetar MVC puro</button>
+                <button type="button" class="constraint-chip" data-val="incluyendo casos de prueba de éxito y error">Incluir casos de prueba</button>
+                <button type="button" class="constraint-chip" data-val="con contraste accesible y vista responsive para teléfono">Accesible y responsive</button>
+              </div>
+            </div>
+
+            <div class="builder-field">
+              <label for="bFormat">5. Formato de respuesta</label>
+              <select id="bFormat">
+                <option value="en una tabla comparativa con prioridad alta, media y baja">Tabla priorizada</option>
+                <option value="en pasos numerados claros y listos para aplicar">Pasos numerados</option>
+                <option value="como código listo para copiar con explicación breve">Código + explicación</option>
+                <option value="en un resumen ejecutivo de máximo 5 puntos">Resumen ejecutivo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="builder-preview">
+            <div class="builder-preview-head">
+              <strong>Tu prompt armado</strong>
+              <span class="quality-label" id="bQualityLabel">Poderoso</span>
+            </div>
+            <div class="quality-track" aria-hidden="true">
+              <div class="quality-fill" id="bQualityFill" style="width: 82%;"></div>
+            </div>
+            <pre class="prompt-code builder-output" id="bOutput"></pre>
+            <div class="card-actions">
+              <span class="card-tool" id="bStatsText">0 palabras · 2 restricciones</span>
+              <button type="button" class="cta-primary cta-primary--compact" id="bCopyBtn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copiar prompt</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ANATOMY -->
+      <div class="lab-panel" id="labPanelAnatomy" role="tabpanel" hidden>
+        <div class="anatomy-grid" id="anatomyGrid"></div>
+      </div>
+
+      <footer class="library-footer">
+        <div class="library-footer-brand">
+          <span class="logo-ring logo-ring--sm">
+            <img src="assets/logocoord.png" alt="Logo SAGPRO">
+          </span>
+          <span>SAGPRO · Laboratorio de Prompts</span>
+        </div>
+        <p class="micro-note">Ideal para probar en vivo en el stand con tu equipo o visitantes.</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegación entre historias">
+    <button type="button" class="mobile-nav-btn" id="mobPrev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <span class="mobile-counter" id="slideCounter">1 / 15</span>
+    <button type="button" class="mobile-nav-btn" id="mobNext" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+    </button>
+  </nav>
+
+  <!-- Share / QR Modal -->
+  <div class="modal-backdrop" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="shareModalTitle">Compartir en el stand</h3>
+        <button type="button" class="util-btn util-btn--icon" id="btnCloseModal" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-copy">
+        Abre este Wrapped desde un teléfono o coloca el enlace en el código QR de tu díptico digital.
+      </p>
+      <div class="qr-box" id="qrBox">
+        <img id="qrImage" alt="Código QR hacia SAGPRO Prompts Wrapped" width="184" height="184">
+        <p class="qr-fallback" id="qrFallback" hidden>
+          Este archivo está abierto localmente. Sírvelo con XAMPP (<code>http://tu-ip/SAGPRO/public/prompts-wrapped/</code>) o súbelo a un hosting para generar un QR escaneable desde otros teléfonos.
+        </p>
+      </div>
+      <div class="share-url-row">
+        <input type="text" id="shareUrlInput" readonly aria-label="Enlace para compartir">
+        <button type="button" class="cta-primary cta-primary--compact" id="btnCopyUrl">Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <audio id="bgMusic" src="assets/wrapped-music.mp3" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>

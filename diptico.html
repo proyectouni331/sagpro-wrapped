@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAGPRO · Díptico Digital</title>
+  <link rel="icon" type="image/png" href="assets/logocoord.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="diptico.css">
+</head>
+<body>
+  <!-- Toolbar hidden on print / PDF export -->
+  <nav class="toolbar" aria-label="Acciones del díptico">
+    <span class="toolbar-title">Díptico Digital · S.A.G.P.R.O.</span>
+    <div class="toolbar-actions">
+      <a href="stand.html" class="tool-btn">Stand</a>
+      <a href="index.html" class="tool-btn">Wrapped</a>
+      <button type="button" class="tool-btn tool-btn--primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </nav>
+
+  <!-- HOJA 1: EXTERIOR (Contraportada | Portada) -->
+  <section class="sheet sheet--outer" aria-label="Cara exterior del díptico">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Contraportada (Panel Izquierdo) -->
+    <div class="panel panel--back">
+      <p class="kicker">Tips rápidos</p>
+      <h2 class="h2">Errores comunes</h2>
+      <div class="problem-list">
+        <div><strong>Ser demasiado vago:</strong> si no das contexto, la IA adivina.</div>
+        <div><strong>Pedir todo de golpe:</strong> divide tareas grandes en pasos claros.</div>
+        <div><strong>No revisar la salida:</strong> siempre valida el código o texto generado.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="kicker">Equipo de Proyecto</p>
+      <ul class="team-list">
+        <li>Yenica Arrieta</li>
+        <li>Javier Camacaro</li>
+        <li>Zalex Gamarra</li>
+        <li>Wilfredo Hernández</li>
+        <li>Gino Martínez</li>
+      </ul>
+
+      <div class="back-footer">
+        <img src="assets/logocoord.png" alt="Logo SAGPRO">
+        <div>
+          <strong>U.P.T.P. “Juan de Jesús Montilla”</strong>
+          <span>Coordinación del PNF en Mecánica · Acarigua</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fold-line" aria-hidden="true"></div>
+
+    <!-- Portada (Panel Derecho) -->
+    <div class="panel panel--cover">
+      <img class="cover-logo" src="assets/logocoord.png" alt="Logo SAGPRO">
+      <h1 class="cover-title">Guía de<br>Prompts</h1>
+      <p class="cover-sub">
+        Qué son, cómo escribirlos bien y cuáles usamos en el desarrollo de <strong>S.A.G.P.R.O.</strong>
+      </p>
+      <p class="cover-meta">Inteligencia Artificial aplicada · PNF en Mecánica</p>
+    </div>
+  </section>
+
+  <!-- HOJA 2: INTERIOR (El Sistema | IA & Wrapped) -->
+  <section class="sheet sheet--inner" aria-label="Cara interior del díptico">
+    <div class="aurora aurora--inner" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Interior Izquierdo: Qué es un prompt y cómo hacerlo -->
+    <div class="panel panel--sys">
+      <p class="kicker">Conceptos clave</p>
+      <h2 class="h2">¿Qué es un prompt?</h2>
+      <p class="body-sm">
+        Es la <strong>instrucción o mensaje</strong> que le damos a una Inteligencia Artificial para obtener una respuesta útil. Mientras más claro, específico y ordenado sea, mejor será el resultado.
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="kicker">Cómo crear un buen prompt</p>
+      <div class="anatomy">
+        <div><strong>1. Rol</strong><span>Quién debe ser la IA (ej. diseñador UI o dev Laravel).</span></div>
+        <div><strong>2. Contexto</strong><span>El módulo, problema y archivos involucrados.</span></div>
+        <div><strong>3. Reglas</strong><span>Límites claros: qué no borrar ni modificar.</span></div>
+        <div><strong>4. Formato</strong><span>Cómo quieres la respuesta (lista, código, tabla).</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="kicker">Antes vs. Después</p>
+      <div class="problem-list">
+        <div><strong>Débil:</strong> <em>«Hazme una tabla de docentes bonita».</em></div>
+        <div><strong>Efectivo:</strong> <em>«Actúa como diseñador UI. Crea una tabla oscura minimalista con búsqueda y responsive en móvil. No modifiques el backend».</em></div>
+      </div>
+    </div>
+
+    <div class="fold-line" aria-hidden="true"></div>
+
+    <!-- Interior Derecho: Prompts que usamos en SAGPRO -->
+    <div class="panel panel--ai">
+      <p class="kicker">En la práctica</p>
+      <h2 class="h2">Prompts usados en SAGPRO</h2>
+      <ul class="clean-list">
+        <li><strong>Interfaz limpia:</strong> <em>«Mejora esta vista con estilo minimalista y modo oscuro, sin exceso de etiquetas ni sombras cargadas».</em></li>
+        <li><strong>Cuidado del código:</strong> <em>«No borres ni sobrescribas funciones existentes; realiza solo los cambios necesarios en este archivo».</em></li>
+        <li><strong>Mallas curriculares:</strong> <em>«Extrae las unidades curriculares del PDF por trayecto, respetando 0 UC en Trayecto Inicial».</em></li>
+        <li><strong>Horarios sin choques:</strong> <em>«Valida en tiempo real que no se repita docente, aula ni sección en el mismo bloque».</em></li>
+        <li><strong>Pruebas y errores:</strong> <em>«Revisa este error, explica la causa exacta y aplica la corrección mínima».</em></li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <p class="kicker">Plantilla lista para usar</p>
+      <p class="body-sm">
+        <em>«Actúa como [rol]. En [módulo o tema], necesito [objetivo]. Respeta [reglas] y entrégalo en [formato]».</em>
+      </p>
+
+      <p class="cta-line">Conoce nuestra biblioteca interactiva de prompts en el stand.</p>
+    </div>
+  </section>
+</body>
+</html>

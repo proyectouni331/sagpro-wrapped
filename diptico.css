@@ -121,11 +121,11 @@ body {
 .panel {
   position: relative;
   z-index: 2;
-  padding: clamp(28px, 4.2vw, 52px);
+  padding: clamp(24px, 3.4vw, 42px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
+  gap: 11px;
 }
 
 .kicker {
@@ -184,6 +184,38 @@ body {
   margin: 8px 0 0;
   font-size: 0.78rem;
   color: var(--muted);
+}
+.cover-team {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cover-team ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+}
+.cover-team li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text);
+}
+.cover-team li strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .team-list {

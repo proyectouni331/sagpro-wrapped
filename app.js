@@ -7,8 +7,8 @@
   ];
   const SLIDE_DURATION_MS = 6500;
 
-  // Real category stats extracted from 408 unique substantive SAGPRO prompts (27 sessions, Ago–Dic 2026)
-  // Includes 302 prompts (24 sesiones) + 106 prompts (3 sesiones) de Zalex
+  
+  
   const CATEGORY_STATS = [
     { name: 'UI / UX y Temas', count: 201 },
     { name: 'Docentes y Auth', count: 69 },
@@ -19,8 +19,8 @@
     { name: 'Horarios y Aulas', count: 40 }
   ];
 
-  // Team tools ranking (adapted from Figma Story/top-albums collage layout)
-  // Ordenado por equilibrio entre uso diario de TODO el equipo e indispensabilidad técnica.
+  
+  
   const TOP_TOOLS = [
     { name: 'XAMPP', role: 'Sin él no arranca ni el servidor ni MySQL', icon: 'assets/tools/xampp.svg', full: false },
     { name: 'Sublime Text', role: 'Edición rápida de código, rutas y vistas', icon: 'assets/tools/sublime.png', full: true },
@@ -30,7 +30,7 @@
     { name: 'GitHub', role: 'Versiones, commits, changelogs y merges', icon: 'assets/tools/github.png', full: false }
   ];
 
-  // Real module mentions (adapted from Figma Story/top-albums 9:27)
+  
   const TOP_MODULES = [
     { name: 'Dashboard y Temas', meta: 'Bento Grid · Modo claro/oscuro · Sidebar', count: 93 },
     { name: 'Docentes y Auth', meta: 'Cédula · RIF · Registro · Correo SMTP', count: 75 },
@@ -39,14 +39,14 @@
     { name: 'Aularios', meta: 'Disponibles · Dañados · Faltantes', count: 19 }
   ];
 
-  // Real hourly distribution (UTC-4) extracted from SAGPRO transcripts
+  
   const HOURLY_COUNTS = [
     16, 5, 0, 0, 0, 0, 0, 5,
     18, 21, 12, 18, 14, 16, 6, 10,
     12, 13, 12, 14, 24, 33, 29, 24
   ];
 
-  // Real keyword / obsession frequencies across the 302 unique prompts (adapted from Story/sound-status 10:72)
+  
   const OBSESSIONS = [
     { word: 'docente', count: 43, size: 'xl' },
     { word: 'malla / UC', count: 43, size: 'xl' },
@@ -60,7 +60,7 @@
     { word: 'badge', count: 11, size: 'sm' }
   ];
 
-  // Top 5 displayed in Story #6 (adapted from Figma Story/top-songs 9:17)
+  
   const TOP_5_PROMPTS = [
     { id: 'p1', title: 'UI Minimalista sin Ruido', subtitle: 'UI / UX y Temas · 201 menciones', code: 'UI', bg: '#f3a9a1' },
     { id: 'p8', title: 'Verificación por Correo SMTP', subtitle: 'Docentes y Auth · 69 menciones', code: 'DA', bg: '#f4b2d4' },
@@ -69,7 +69,7 @@
     { id: 'p2', title: 'Mallas de Gaceta y No Duplicidad', subtitle: 'Mallas y UC · 49 menciones', code: 'MC', bg: '#a9f093' }
   ];
 
-  // 20 REAL SAGPRO prompts extracted from our verified history + reusable social templates
+  
   const PROMPTS_LIBRARY = [
     {
       id: 'p1',
@@ -348,7 +348,7 @@
     }
   ];
 
-  // Quiz Rounds (Didactic game #1 — balanced lengths so players must actually read)
+  
   const QUIZ_ROUNDS = [
     {
       question: 'Necesitas mejorar una tabla cargada en SAGPRO. ¿Qué prompt dará mejor resultado?',
@@ -387,7 +387,7 @@
     }
   ];
 
-  // Prompt Anatomy Cards (Didactic tool #3)
+  
   const ANATOMY_ITEMS = [
     {
       num: '01 · Rol',
@@ -423,16 +423,16 @@
     }
   ];
 
-  // State
+  
   let currentSlide = 0;
-  let activeView = 'stories'; // 'stories' | 'library' | 'lab'
+  let activeView = 'stories'; 
   let isPlaying = false;
   let isWidescreen = false;
   let playTimer = null;
   let activeCategory = 'Todas';
   let searchQuery = '';
 
-  // Quiz state (shuffled on every game)
+  
   let shuffledQuiz = [];
   let quizIndex = 0;
   let quizScore = 0;
@@ -464,7 +464,7 @@
     quizAnswered = false;
   }
 
-  // DOM
+  
   const body = document.body;
   const storyShell = document.getElementById('storyShell');
   const libraryShell = document.getElementById('libraryShell');
@@ -515,7 +515,7 @@
   const btnCopyUrl = document.getElementById('btnCopyUrl');
   const toastEl = document.getElementById('toast');
 
-  // Lab DOM
+  
   const labTabs = Array.from(document.querySelectorAll('.lab-tab'));
   const labPanelQuiz = document.getElementById('labPanelQuiz');
   const labPanelBuilder = document.getElementById('labPanelBuilder');
@@ -1341,8 +1341,8 @@
   function openShareModal() {
     setPlaying(false);
     const url = window.location.href;
-    shareUrlInput.value = url;
-    const isHttp = /^https?:\/\//i.test(url) && !/^https?:\/\/(localhost|127\.0\.0\.1)/i.test(url);
+    const isRemote = /^https?:\/\//i.test(url) && !/^https?:\/\/(localhost|127\.0\.0\.1)/i.test(url);
+    shareUrlInput.value = isRemote ? url : 'https://proyectouni331.github.io/sagpro-wrapped/';
 
     qrFallback.hidden = true;
     qrImage.hidden = false;
@@ -1350,14 +1350,7 @@
       qrImage.hidden = true;
       qrFallback.hidden = false;
     };
-
-    if (isHttp) {
-      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=184x184&margin=6&data=${encodeURIComponent(url)}`;
-    } else {
-      qrImage.removeAttribute('src');
-      qrImage.hidden = true;
-      qrFallback.hidden = false;
-    }
+    qrImage.src = 'assets/qr-wrapped.png';
 
     shareModal.hidden = false;
     btnCloseModal.focus();
@@ -1389,7 +1382,6 @@
     btnShare.focus();
   }
 
-  // Touch swipe navigation
   let touchStartX = 0;
   let touchStartY = 0;
   storyShell.addEventListener('touchstart', (e) => {

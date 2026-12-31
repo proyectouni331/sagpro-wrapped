@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="stand.css">
 </head>
 <body data-theme="cover">
-  <!-- Ambient matte grain + wide iridescent aurora -->
   <div class="aurora" aria-hidden="true">
     <div class="aurora-blob aurora-blob--a"></div>
     <div class="aurora-blob aurora-blob--b"></div>
@@ -23,38 +22,46 @@
   <div class="demo-backdrop" id="demoBackdrop" aria-hidden="true"></div>
   <img class="watermark" src="assets/logocoord.png" alt="" aria-hidden="true">
 
-  <!-- Main Widescreen Looping Stage -->
   <main class="stage" id="stage" aria-live="polite">
 
-    <!-- 01: COVER -->
-    <section class="slide is-active" data-index="0" data-theme="cover" aria-label="Portada SAGPRO">
+    <section class="slide is-active" data-index="0" data-theme="cover" data-demo="cover" aria-label="Portada SAGPRO">
       <div class="inner inner--center">
-        <img class="hero-logo" src="assets/logocoord.png" alt="Logo SAGPRO">
+        <div class="hero-emblem">
+          <span class="pulse-ring pulse-ring--1" aria-hidden="true"></span>
+          <span class="pulse-ring pulse-ring--2" aria-hidden="true"></span>
+          <img class="hero-logo" src="assets/logocoord.png" alt="Logo SAGPRO">
+        </div>
         <h1 class="display-xl">S.A.G.P.R.O.</h1>
         <p class="lead">
           Sistema Automatizado para la Gestión de <strong>Mallas, Planificaciones y Registros Organizativos</strong>
         </p>
         <p class="meta-line">Coordinación del PNF en Mecánica · U.P.T.P. “Juan de Jesús Montilla” · Acarigua</p>
+        <div class="cover-qr qr-scan-wrap">
+          <div class="qr-frame">
+            <img src="assets/qr-wrapped.png" alt="Código QR hacia SAGPRO Prompts Wrapped">
+            <span class="qr-scan-line" aria-hidden="true"></span>
+          </div>
+          <span>Escanea · proyectouni331.github.io/sagpro-wrapped</span>
+        </div>
       </div>
     </section>
 
-    <!-- 02: EL PROBLEMA -->
     <section class="slide" data-index="1" data-theme="coral" aria-label="El problema">
       <div class="inner inner--left">
         <p class="kicker">Diagnóstico institucional</p>
         <h2 class="display-lg">El problema que resolvemos</h2>
         <div class="cols-3">
-          <div class="pillar">
+          <div class="pillar is-static">
             <span class="pillar-num">01</span>
             <h3>Triple transcripción</h3>
             <p>Datos repetidos en cuadernos, Word y hojas de cálculo aisladas que generan retrasos y errores humanos.</p>
           </div>
-          <div class="pillar">
+          <div class="pillar is-static">
             <span class="pillar-num">02</span>
             <h3>Choques de horarios</h3>
             <p>Docentes, aulas y secciones podían coincidir en el mismo bloque por falta de validación automática.</p>
           </div>
-          <div class="pillar">
+          <div class="pillar is-static">
             <span class="pillar-num">03</span>
             <h3>Pérdida de historial</h3>
             <p>Mallas en distintas versiones, archivos borrados sin respaldo y cero registro de quién hizo cada cambio.</p>
@@ -63,7 +70,6 @@
       </div>
     </section>
 
-    <!-- 03: LA SOLUCIÓN & ARQUITECTURA -->
     <section class="slide" data-index="2" data-theme="lilac" aria-label="La solución">
       <div class="inner inner--shot">
         <div class="split-list">
@@ -81,7 +87,6 @@
       </div>
     </section>
 
-    <!-- 04: MALLAS Y UNIDADES CURRICULARES -->
     <section class="slide" data-index="3" data-theme="mint" aria-label="Mallas y unidades curriculares">
       <div class="inner inner--shot">
         <div class="split-list">
@@ -100,37 +105,45 @@
       </div>
     </section>
 
-    <!-- 05: HORARIOS Y ANTICOLISIÓN -->
-    <section class="slide" data-index="4" data-theme="sky" aria-label="Horarios y prevención de colisiones">
+    <section class="slide" data-index="4" data-theme="sky" data-demo="horarios" aria-label="Horarios y prevención de colisiones">
       <div class="inner inner--shot inner--shot-rev">
-        <figure class="shot-frame">
+        <figure class="shot-frame shot-frame--sweep" id="horarioShot">
           <img src="assets/shots/horarios.jpg" alt="Matriz de Horario General en SAGPRO" loading="lazy">
+          <span class="shot-sweep" aria-hidden="true"></span>
         </figure>
         <div class="split-list">
           <p class="kicker">45 min por bloque · 3 turnos</p>
           <h2 class="display-md">Horarios sin colisiones</h2>
-          <p class="body-lg">Validación en tiempo real antes de guardar cada bloque semanal:</p>
-          <div class="tri-row">
-            <div><strong>Docente</strong><span>Sin doble carga</span></div>
-            <div><strong>Aula / Taller</strong><span>Sin solapamiento</span></div>
-            <div><strong>Sección</strong><span>Slot único</span></div>
+          <p class="body-lg" id="horarioStatus">Validando cruce de bloques en tiempo real...</p>
+          <div class="tri-row" id="horarioChecks">
+            <div class="check-col">
+              <strong>Docente <svg class="check-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></strong>
+              <span>Sin doble carga</span>
+            </div>
+            <div class="check-col">
+              <strong>Aula <svg class="check-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></strong>
+              <span>Sin solapamiento</span>
+            </div>
+            <div class="check-col">
+              <strong>Sección <svg class="check-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></strong>
+              <span>Slot único</span>
+            </div>
           </div>
           <p class="meta-line">Exporta Horario General, por sección y Distribución Docente en PDF.</p>
         </div>
       </div>
     </section>
 
-    <!-- 06: AULARIOS E INVENTARIO -->
     <section class="slide" data-index="5" data-theme="amber" aria-label="Aularios e inventario">
       <div class="inner inner--shot">
         <div class="split-list">
           <p class="kicker">Espacios de aprendizaje</p>
           <h2 class="display-md">Aularios e inventario en tiempo real</h2>
           <div class="mini-stats">
-            <div><strong data-count="50">50</strong><span>Aforo máx. por aula</span></div>
-            <div><strong>4 estados</strong><span>Operativo, dañado, faltante y mant.</span></div>
-            <div><strong>Préstamos</strong><span>Traslados con motivo y devolución</span></div>
-            <div><strong>Historial</strong><span>Trazabilidad de cada movimiento</span></div>
+            <div class="is-static"><strong data-count="50">50</strong><span>Aforo máx. por aula</span></div>
+            <div class="is-static"><strong>4 estados</strong><span>Operativo, dañado, faltante y mant.</span></div>
+            <div class="is-static"><strong>Préstamos</strong><span>Traslados con motivo y devolución</span></div>
+            <div class="is-static"><strong>Historial</strong><span>Trazabilidad de cada movimiento</span></div>
           </div>
         </div>
         <figure class="shot-frame">
@@ -139,7 +152,6 @@
       </div>
     </section>
 
-    <!-- 07: PLANIFICACIONES Y ACUERDOS -->
     <section class="slide" data-index="6" data-theme="rose" aria-label="Planificaciones y acuerdos">
       <div class="inner inner--shot inner--shot-rev">
         <figure class="shot-frame">
@@ -158,7 +170,6 @@
       </div>
     </section>
 
-    <!-- 08: DOCENTES, SEGURIDAD Y AUDITORÍA -->
     <section class="slide" data-index="7" data-theme="lilac" aria-label="Seguridad, roles y auditoría">
       <div class="inner inner--shot">
         <div class="split-list">
@@ -176,21 +187,27 @@
       </div>
     </section>
 
-    <!-- 09: INTERFAZ WEB Y RENDIMIENTO -->
-    <section class="slide" data-index="8" data-theme="coral" aria-label="Interfaz web y rendimiento">
+    <section class="slide" data-index="8" data-theme="coral" data-demo="perf" aria-label="Interfaz web y rendimiento">
       <div class="inner inner--shot inner--shot-rev">
-        <figure class="shot-frame">
+        <figure class="shot-frame shot-frame--sweep" id="perfShot">
           <img src="assets/shots/login.jpg" alt="Pantalla de acceso de SAGPRO" loading="lazy">
+          <span class="shot-sweep" aria-hidden="true"></span>
         </figure>
         <div class="split-list">
           <p class="kicker">Experiencia de usuario</p>
           <h2 class="display-md">Web rápida y adaptable</h2>
-          <div class="perf-pair perf-pair--inline">
-            <div><strong>&lt; 1.2s</strong><span>Consultas y filtros</span></div>
-            <div><strong>&lt; 2.5s</strong><span>Generación PDF</span></div>
+          <div class="speed-bars" id="speedBars">
+            <div class="speed-row">
+              <div class="speed-head"><span>Consultas y filtros</span><strong id="perfFastVal">0.0s</strong></div>
+              <div class="speed-track"><span class="speed-fill" id="perfFastFill"></span></div>
+            </div>
+            <div class="speed-row">
+              <div class="speed-head"><span>Generación PDF</span><strong id="perfPdfVal">0.0s</strong></div>
+              <div class="speed-track"><span class="speed-fill speed-fill--2" id="perfPdfFill"></span></div>
+            </div>
           </div>
-          <ul class="clean-list">
-            <li>Temas <strong>oscuro, claro y personalizados</strong> guardados en BD</li>
+          <ul class="clean-list step-list" id="perfList">
+            <li class="is-step-active">Temas <strong>oscuro, claro y personalizados</strong> guardados en BD</li>
             <li>Validación en vivo y protección contra cierre accidental</li>
             <li>Probado bajo carga con <strong>359 registros docentes</strong></li>
           </ul>
@@ -198,7 +215,6 @@
       </div>
     </section>
 
-    <!-- 10: TEMAS PERSONALIZADOS (AUTO-DEMO EN VIVO) -->
     <section class="slide" data-index="9" data-theme="rose" data-demo="themes" aria-label="Temas personalizados">
       <div class="inner inner--center">
         <p class="kicker">Motor de temas dinámico</p>
@@ -218,7 +234,6 @@
       </div>
     </section>
 
-    <!-- 11: MODO CLARO Y OSCURO (ANIMACIÓN EN VIVO) -->
     <section class="slide" data-index="10" data-theme="sky" data-demo="mode" aria-label="Modo claro y oscuro">
       <div class="inner inner--center">
         <div class="mode-orb" id="modeOrb" aria-hidden="true">
@@ -231,7 +246,6 @@
       </div>
     </section>
 
-    <!-- 12: NOTICIAS Y NOVEDADES DEL PNF -->
     <section class="slide" data-index="11" data-theme="amber" data-demo="news" aria-label="Noticias y novedades">
       <div class="inner inner--left inner--news">
         <p class="kicker">Portal informativo</p>
@@ -262,7 +276,6 @@
       </div>
     </section>
 
-    <!-- 13: MALLAS OFICIALES EN PDF -->
     <section class="slide" data-index="12" data-theme="amber" aria-label="Mallas oficiales en PDF">
       <div class="inner inner--shot">
         <div class="split-list">
@@ -280,13 +293,12 @@
       </div>
     </section>
 
-    <!-- 14: IMPACTO EN LA COORDINACIÓN -->
-    <section class="slide" data-index="13" data-theme="mint" aria-label="Impacto en la coordinación">
+    <section class="slide" data-index="13" data-theme="mint" data-demo="impact" aria-label="Impacto en la coordinación">
       <div class="inner inner--center">
         <p class="kicker">En constante evolución</p>
         <h2 class="display-lg">Lo que aporta día a día</h2>
-        <div class="cols-4 cols-4--center">
-          <div class="stat-col"><strong>Orden</strong><span>Mallas, horarios y planificaciones en un solo lugar</span></div>
+        <div class="cols-4 cols-4--center" id="impactCols">
+          <div class="stat-col is-step-active"><strong>Orden</strong><span>Mallas, horarios y planificaciones en un solo lugar</span></div>
           <div class="stat-col"><strong>Agilidad</strong><span>Reportes en PDF y Excel listos para descargar</span></div>
           <div class="stat-col"><strong>Control</strong><span>Permisos por rol y validación automática</span></div>
           <div class="stat-col"><strong>Respaldo</strong><span>Historial de cambios y papelera recuperable</span></div>
@@ -294,15 +306,14 @@
       </div>
     </section>
 
-    <!-- 15: SAGPRO × IA (PUENTE AL WRAPPED) -->
-    <section class="slide" data-index="14" data-theme="sky" aria-label="SAGPRO e Inteligencia Artificial">
+    <section class="slide" data-index="14" data-theme="sky" data-demo="wrapped" aria-label="SAGPRO e Inteligencia Artificial">
       <div class="inner inner--center">
         <p class="kicker">Desarrollo asistido con IA</p>
         <h2 class="display-lg">SAGPRO Prompts Wrapped</h2>
-        <div class="tri-row tri-row--lg">
-          <div><strong data-count="408">408</strong><span>Prompts reales</span></div>
-          <div><strong data-count="27">27</strong><span>Sesiones de trabajo</span></div>
-          <div><strong data-count="25">25</strong><span>Plantillas sociales</span></div>
+        <div class="tri-row tri-row--lg" id="wrappedTri">
+          <div class="wrapped-stat"><strong data-count="408">408</strong><span>Prompts reales</span></div>
+          <div class="wrapped-stat"><strong data-count="27">27</strong><span>Sesiones de trabajo</span></div>
+          <div class="wrapped-stat"><strong data-count="25">25</strong><span>Plantillas sociales</span></div>
         </div>
         <p class="lead lead--sm">
           Recopilamos nuestros prompts más usados en una <strong>biblioteca abierta</strong> con quiz interactivo y constructor en vivo.
@@ -310,12 +321,14 @@
       </div>
     </section>
 
-    <!-- 16: EQUIPO Y CIERRE -->
-    <section class="slide" data-index="15" data-theme="cover" aria-label="Equipo y cierre">
+    <section class="slide" data-index="15" data-theme="cover" data-demo="team" aria-label="Equipo y cierre">
       <div class="inner inner--center">
-        <img class="hero-logo hero-logo--sm" src="assets/logocoord.png" alt="Logo SAGPRO">
+        <div class="hero-emblem hero-emblem--sm">
+          <span class="pulse-ring pulse-ring--1" aria-hidden="true"></span>
+          <img class="hero-logo hero-logo--sm" src="assets/logocoord.png" alt="Logo SAGPRO">
+        </div>
         <h2 class="display-lg">Equipo de Proyecto</h2>
-        <div class="team-row">
+        <div class="team-row" id="teamRow">
           <span>Yenica Arrieta</span>
           <span>Javier Camacaro</span>
           <span>Zalex Gamarra</span>
@@ -323,12 +336,18 @@
           <span>Gino Martínez</span>
         </div>
         <p class="closing-cta">¡Acércate al stand para probar el sistema, el Wrapped y el Quiz!</p>
+        <div class="closing-qr qr-scan-wrap">
+          <div class="qr-frame">
+            <img src="assets/qr-wrapped.png" alt="Código QR hacia SAGPRO Prompts Wrapped">
+            <span class="qr-scan-line" aria-hidden="true"></span>
+          </div>
+          <span>Escanea · proyectouni331.github.io/sagpro-wrapped</span>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Minimal bottom footer -->
   <footer class="footer">
     <span class="slide-num" id="slideNum">01 / 16</span>
   </footer>

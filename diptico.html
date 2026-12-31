@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="diptico.css">
 </head>
 <body>
-  <!-- Toolbar hidden on print / PDF export -->
+  
   <nav class="toolbar" aria-label="Acciones del díptico">
     <span class="toolbar-title">Díptico Digital · S.A.G.P.R.O.</span>
     <div class="toolbar-actions">
@@ -21,12 +21,12 @@
     </div>
   </nav>
 
-  <!-- HOJA 1: EXTERIOR (Contraportada | Portada) -->
+  
   <section class="sheet sheet--outer" aria-label="Cara exterior del díptico">
     <div class="aurora" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
-    <!-- Contraportada (Panel Izquierdo) -->
+    
     <div class="panel panel--back">
       <p class="kicker">Tips rápidos</p>
       <h2 class="h2">Errores comunes</h2>
@@ -48,17 +48,18 @@
       </ul>
 
       <div class="back-footer">
-        <img src="assets/logocoord.png" alt="Logo SAGPRO">
-        <div>
-          <strong>U.P.T.P. “Juan de Jesús Montilla”</strong>
-          <span>Coordinación del PNF en Mecánica · Acarigua</span>
+        <img class="qr-img" src="assets/qr-wrapped.png" alt="Código QR hacia SAGPRO Prompts Wrapped">
+        <div class="back-footer-info">
+          <strong class="qr-title">Escanea para explorar</strong>
+          <span class="qr-url">proyectouni331.github.io/sagpro-wrapped</span>
+          <span class="qr-inst">U.P.T.P. “Juan de Jesús Montilla” · PNF en Mecánica</span>
         </div>
       </div>
     </div>
 
     <div class="fold-line" aria-hidden="true"></div>
 
-    <!-- Portada (Panel Derecho) -->
+    
     <div class="panel panel--cover">
       <img class="cover-logo" src="assets/logocoord.png" alt="Logo SAGPRO">
       <h1 class="cover-title">Guía de<br>Prompts</h1>
@@ -69,12 +70,12 @@
     </div>
   </section>
 
-  <!-- HOJA 2: INTERIOR (El Sistema | IA & Wrapped) -->
+  
   <section class="sheet sheet--inner" aria-label="Cara interior del díptico">
     <div class="aurora aurora--inner" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
-    <!-- Interior Izquierdo: Qué es un prompt y cómo hacerlo -->
+    
     <div class="panel panel--sys">
       <p class="kicker">Conceptos clave</p>
       <h2 class="h2">¿Qué es un prompt?</h2>
@@ -103,7 +104,7 @@
 
     <div class="fold-line" aria-hidden="true"></div>
 
-    <!-- Interior Derecho: Prompts que usamos en SAGPRO -->
+    
     <div class="panel panel--ai">
       <p class="kicker">En la práctica</p>
       <h2 class="h2">Prompts usados en SAGPRO</h2>

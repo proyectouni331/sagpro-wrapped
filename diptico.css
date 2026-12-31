@@ -24,7 +24,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Screen-only toolbar */
 .toolbar {
   width: 100%;
   max-width: 1120px;
@@ -65,7 +64,6 @@ body {
   border-color: transparent;
 }
 
-/* Landscape Sheet (Letter 11 × 8.5 ratio) */
 .sheet {
   position: relative;
   width: 100%;
@@ -157,7 +155,6 @@ body {
   margin: 4px 0;
 }
 
-/* Cover */
 .panel--cover {
   align-items: center;
   text-align: center;
@@ -189,7 +186,6 @@ body {
   color: var(--muted);
 }
 
-/* Back */
 .team-list {
   list-style: none;
   margin: 0;
@@ -211,27 +207,35 @@ body {
   margin-top: auto;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-top: 12px;
+  gap: 14px;
+  padding-top: 14px;
 }
-.back-footer img {
-  width: 38px;
-  height: 38px;
+.back-footer img.qr-img {
+  width: 78px;
+  height: 78px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 4px;
   object-fit: contain;
-  filter: brightness(1.1);
+  filter: none;
 }
-.back-footer strong {
+.back-footer-info strong.qr-title {
   display: block;
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.92rem;
+  color: var(--accent);
 }
-.back-footer span {
+.back-footer-info span {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--muted);
+  margin-top: 2px;
+}
+.back-footer-info span.qr-url {
+  color: var(--text);
+  font-weight: 600;
 }
 
-/* Inner Left */
 .problem-list {
   display: flex;
   flex-direction: column;
@@ -269,7 +273,6 @@ body {
 }
 .clean-list strong { color: var(--text); }
 
-/* Inner Right */
 .stats-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -331,12 +334,30 @@ body {
   color: var(--accent);
 }
 
-/* Mobile reading stack */
+@media (max-width: 960px) {
+  .panel { padding: clamp(22px, 3.6vw, 36px); gap: 12px; }
+  .team-list { gap: 6px 12px; font-size: 0.94rem; }
+}
+
 @media (max-width: 780px) {
-  .toolbar { flex-direction: column; border-radius: 18px; }
+  body { padding: 14px 12px 28px; gap: 16px; }
+  .toolbar {
+    flex-direction: column;
+    border-radius: 18px;
+    text-align: center;
+    padding: 12px 14px;
+  }
+  .toolbar-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
   .sheet {
     aspect-ratio: auto;
     grid-template-columns: 1fr;
+    border-radius: 14px;
+  }
+  .panel {
+    padding: 28px 22px;
   }
   .fold-line {
     width: 100%;
@@ -345,7 +366,19 @@ body {
   }
 }
 
-/* Exact 2-page Landscape Print / Save as PDF */
+@media (max-width: 460px) {
+  .panel { padding: 24px 18px; gap: 12px; }
+  .team-list,
+  .anatomy { grid-template-columns: 1fr; }
+  .stats-row { gap: 8px; }
+  .back-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .tool-btn { padding: 7px 13px; font-size: 0.76rem; }
+}
+
 @media print {
   @page {
     size: letter landscape;

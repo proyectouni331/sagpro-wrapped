@@ -6,7 +6,7 @@
   --text: #f5f5f7;
   --text-muted: rgba(245, 245, 247, 0.72);
 
-  /* Active theme tokens (updated via data-theme) */
+  
   --accent: #a9a6f6;
   --accent-rgb: 169, 166, 246;
   --accent-ink: #121214;
@@ -23,7 +23,6 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Per-slide Figma Wrapped 2026 color palettes */
 [data-theme="cover"] {
   --accent: #b8f28a;
   --accent-rgb: 184, 242, 138;
@@ -127,7 +126,6 @@ button {
   top: 16px;
 }
 
-/* Ambient blurred backdrop on larger screens */
 .ambient-bg {
   position: fixed;
   inset: 0;
@@ -155,7 +153,6 @@ button {
   background: var(--wave-c);
 }
 
-/* Topbar */
 .topbar {
   position: fixed;
   top: 0;
@@ -251,7 +248,6 @@ button {
   50% { transform: scale(1.12); }
 }
 
-/* Official SAGPRO logo (bare mark, no background circle) */
 .logo-ring {
   width: 56px;
   height: 56px;
@@ -303,7 +299,6 @@ button {
   gap: 16px;
 }
 
-/* Stage */
 .stage {
   position: relative;
   z-index: 1;
@@ -333,7 +328,6 @@ body.mode-lab .stage {
   padding: 86px 20px 56px;
 }
 
-/* Desktop side arrows */
 .side-arrow {
   display: flex;
   align-items: center;
@@ -359,7 +353,6 @@ body.mode-lab .stage {
   cursor: not-allowed;
 }
 
-/* 9:16 Story Shell (exact match to Figma 1080×1920 frames) */
 .story-shell {
   position: relative;
   width: var(--story-w);
@@ -376,7 +369,6 @@ body.mode-lab .stage {
   isolation: isolate;
 }
 
-/* Matte Film Grain Overlay (matches Figma Wrapped texture) */
 .grain {
   position: absolute;
   inset: 0;
@@ -387,7 +379,6 @@ body.mode-lab .stage {
   mix-blend-mode: overlay;
 }
 
-/* Glowing Iridescent Top Aurora Waves (faithful to Figma screenshots) */
 .aurora {
   position: absolute;
   top: -12%;
@@ -452,7 +443,6 @@ body.mode-lab .stage {
   to { transform: translate(-6%, -4%) rotate(-8deg) scale(0.96); }
 }
 
-/* Progress Rail */
 .progress-rail {
   position: relative;
   z-index: 12;
@@ -493,7 +483,6 @@ body.mode-lab .stage {
   to { transform: scaleX(1); }
 }
 
-/* Mobile tap zones (left/right side of story card) */
 .tap-zone {
   display: none;
   position: absolute;
@@ -508,7 +497,6 @@ body.mode-lab .stage {
 .tap-zone--prev { left: 0; }
 .tap-zone--next { right: 0; }
 
-/* Slides Viewport */
 .slides-viewport {
   position: relative;
   z-index: 6;
@@ -516,7 +504,6 @@ body.mode-lab .stage {
   min-height: 0;
 }
 
-/* Cinematic Directional Wrapped Story Transitions */
 @keyframes slideReveal {
   from {
     opacity: 0;
@@ -600,7 +587,6 @@ body.mode-lab .stage {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Staggered inner choreography when a slide becomes active */
 .slide.is-active .slide-inner > * {
   animation: slideReveal 0.5s var(--ease-out) both;
 }
@@ -611,7 +597,6 @@ body.mode-lab .stage {
 .slide.is-active .slide-inner > *:nth-child(6) { animation-delay: 270ms; }
 .slide.is-active .slide-inner > *:nth-child(7) { animation-delay: 315ms; }
 
-/* Signature per-element animations */
 .slide.is-active .logo-ring--hero {
   animation: slideReveal 0.52s var(--ease-out) both, heroFloat 4.8s ease-in-out 0.55s infinite;
 }
@@ -648,7 +633,6 @@ body.mode-lab .stage {
 .slide.is-active .albums-clean-list li:nth-child(5) { animation-delay: 280ms; }
 .slide.is-active .albums-clean-list li:nth-child(6) { animation-delay: 330ms; }
 
-/* Hour equalizer wave */
 .slide.is-active .hour-bar {
   transform-origin: bottom center;
   animation: eqGrow 0.55s var(--ease-out) both;
@@ -657,7 +641,6 @@ body.mode-lab .stage {
 .slide.is-active .hour-bar:nth-child(3n) { animation-delay: 170ms; }
 .slide.is-active .hour-bar.is-peak { animation-delay: 220ms; }
 
-/* Obsession cloud pop cascade */
 .slide.is-active .obsession-item {
   animation: numPop 0.48s var(--ease-out) both;
 }
@@ -672,7 +655,6 @@ body.mode-lab .stage {
 .slide.is-active .obsession-item:nth-child(9) { animation-delay: 350ms; }
 .slide.is-active .obsession-item:nth-child(10) { animation-delay: 380ms; }
 
-/* Tools collage pop cascade */
 .collage-1 { --rot-end: -3deg; }
 .collage-2 { --rot-end: 4deg; }
 .collage-3 { --rot-end: -2deg; }
@@ -687,7 +669,6 @@ body.mode-lab .stage {
 .slide.is-active .collage-4 { animation-delay: 220ms; }
 .slide.is-active .collage-5 { animation-delay: 270ms; }
 
-/* Prompt Twin gentle float */
 .slide.is-active .twin-orb {
   animation: numPop 0.58s var(--ease-out) both, heroFloat 4.6s ease-in-out 0.65s infinite;
 }
@@ -707,7 +688,6 @@ body.mode-lab .stage {
   text-align: left;
 }
 
-/* Typography matching Figma Wrapped bold editorial style */
 .eyebrow {
   margin: 0;
   font-size: 0.72rem;
@@ -763,7 +743,6 @@ body.mode-lab .stage {
   margin-top: 10px;
 }
 
-/* Giant Figma Listening-Age replica number */
 .mega-number {
   margin: 0;
   font-family: var(--font-display);
@@ -1024,7 +1003,6 @@ body.mode-lab .stage {
   text-align: center;
 }
 
-/* Buttons */
 .slide-cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -1081,7 +1059,6 @@ body.mode-lab .stage {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-/* Month Bar Chart (Slide 2) */
 .month-chart {
   width: 100%;
   max-width: 300px;
@@ -1139,7 +1116,6 @@ body.mode-lab .stage {
   color: var(--text-muted);
 }
 
-/* Top 5 List (Slide 3 - replica of Story/top-songs 9:17) */
 .top-list {
   list-style: none;
   margin: 4px 0 0;
@@ -1203,7 +1179,6 @@ body.mode-lab .stage {
   color: rgba(245, 245, 247, 0.78);
 }
 
-/* Top #1 Artwork Card (Slide 4 - replica of Story/top-song 9:24) */
 .top-art-card {
   width: min(214px, 56vw);
   aspect-ratio: 1 / 1;
@@ -1260,7 +1235,6 @@ body.mode-lab .stage {
   color: rgba(245, 245, 247, 0.78);
 }
 
-/* Archetype Orbit Visual (Slide 5) */
 .orbit-visual {
   position: relative;
   width: 120px;
@@ -1332,7 +1306,6 @@ body.mode-lab .stage {
   color: var(--text-muted);
 }
 
-/* Horizontal Category Bars (Slide 6) */
 .genre-bars {
   display: flex;
   flex-direction: column;
@@ -1378,7 +1351,6 @@ body.mode-lab .stage {
   width: var(--w);
 }
 
-/* Editorial Recap Slide (Slide 7 - pure Wrapped typography, no nested cards) */
 .recap-layout {
   gap: 16px;
 }
@@ -1475,7 +1447,6 @@ body.mode-lab .stage {
   margin-top: 6px;
 }
 
-/* Story Footer (exact replica of Spotify Footer component, now SAGPRO!) */
 .story-footer {
   position: relative;
   z-index: 10;
@@ -1493,12 +1464,10 @@ body.mode-lab .stage {
   transition: color 0.6s var(--ease-out);
 }
 
-/* Mobile bottom bar (hidden on desktop) */
 .mobile-nav {
   display: none;
 }
 
-/* LIBRARY VIEW (Full responsive catalog) */
 .library-shell {
   width: 100%;
   max-width: 1180px;
@@ -1596,7 +1565,6 @@ body.mode-lab .stage {
   outline: none;
 }
 
-/* Minimal underline/text filter tabs (NO noisy badges!) */
 .filter-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1702,7 +1670,6 @@ body.mode-lab .stage {
   color: var(--text-muted);
 }
 
-/* Segmented toggle: Plantilla vs Real */
 .prompt-mode-tabs {
   display: inline-flex;
   align-self: flex-start;
@@ -1802,7 +1769,6 @@ body.mode-lab .stage {
   color: var(--text);
 }
 
-/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1892,7 +1858,6 @@ body.mode-lab .stage {
   margin-top: 0;
 }
 
-/* Toast */
 .toast {
   position: fixed;
   left: 50%;
@@ -1914,14 +1879,12 @@ body.mode-lab .stage {
   transform: translate(-50%, 0);
 }
 
-/* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .prompts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* WIDESCREEN / TV FULLSCREEN PRESENTATION MODE (PC & TV) */
 body.mode-widescreen:not(.mode-library):not(.mode-lab) .stage {
   padding: 0;
   gap: 0;
@@ -1993,7 +1956,6 @@ body.mode-widescreen .footer-brand {
   font-size: 0.86rem;
 }
 
-/* Widescreen typography & spacious TV layouts */
 body.mode-widescreen .logo-ring--hero {
   width: 112px;
   height: 112px;
@@ -2066,7 +2028,6 @@ body.mode-widescreen .hour-strip {
   gap: 5px;
 }
 
-/* Widescreen Top 5 & Top Modules: balanced horizontal density */
 body.mode-widescreen .top-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2088,7 +2049,6 @@ body.mode-widescreen .top-info span {
   font-size: 0.88rem;
 }
 
-/* Widescreen Slide 7 (Prompt #1): artwork beside details! */
 body.mode-widescreen .slide[data-index="7"] .slide-inner {
   display: grid;
   grid-template-columns: 290px 1fr;
@@ -2154,7 +2114,6 @@ body.mode-widescreen .genre-track {
   height: 14px;
 }
 
-/* Widescreen Recap Slide */
 body.mode-widescreen .recap-layout {
   max-width: 820px;
   gap: 22px;
@@ -2172,7 +2131,28 @@ body.mode-widescreen .recap-foot-val {
   font-size: 1.85rem;
 }
 
+@media (max-width: 1120px) {
+  body.mode-widescreen .slide {
+    padding: 76px 76px 18px;
+  }
+  body.mode-widescreen .side-arrow--prev { left: 14px; }
+  body.mode-widescreen .side-arrow--next { right: 14px; }
+  body.mode-widescreen .side-arrow { width: 46px; height: 46px; }
+}
+
+@media (max-height: 700px) {
+  body.mode-widescreen .slide {
+    padding: 68px 92px 12px;
+  }
+  body.mode-widescreen .slide-inner { gap: 12px; }
+  body.mode-widescreen .mega-number { font-size: clamp(5.2rem, 11vw, 8.2rem); }
+  body.mode-widescreen .month-track { height: 128px; }
+}
+
 @media (max-width: 720px) {
+  html, body {
+    overflow-x: hidden;
+  }
   .btn-widescreen {
     display: none;
   }
@@ -2194,7 +2174,7 @@ body.mode-widescreen .recap-foot-val {
     grid-template-columns: 1fr;
   }
 
-  /* True fullscreen native story feel on phones */
+  
   body:not(.mode-library):not(.mode-lab) .stage {
     padding: 0;
     align-items: stretch;
@@ -2293,16 +2273,24 @@ body.mode-widescreen .recap-foot-val {
 }
 
 @media (max-width: 390px) {
-  .slide {
-    padding: 10px 18px 6px;
+  body:not(.mode-library):not(.mode-lab) .slide {
+    padding: 64px 16px 10px;
   }
   .top-item {
-    grid-template-columns: 20px 50px 1fr;
+    grid-template-columns: 20px 46px 1fr;
     gap: 10px;
   }
   .top-thumb {
-    width: 50px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
+  }
+  .album-collage {
+    transform: scale(0.88);
+    transform-origin: center top;
+    margin-bottom: -14px;
+  }
+  .recap-big {
+    font-size: clamp(2.6rem, 12vw, 3.6rem);
   }
 }
 
@@ -2317,7 +2305,6 @@ body.mode-widescreen .recap-foot-val {
   text-underline-offset: 3px;
 }
 
-/* DIDACTIC LAB (Quiz, Prompt Builder, Anatomy) */
 @keyframes labPanelEnter {
   from {
     opacity: 0;
@@ -2366,7 +2353,6 @@ body.mode-widescreen .recap-foot-val {
   animation: labPanelEnter 0.4s var(--ease-out) both;
 }
 
-/* Quiz */
 .quiz-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2475,7 +2461,7 @@ body.mode-widescreen .recap-foot-val {
 .quiz-round-enter {
   animation: labPanelEnter 0.36s var(--ease-out) both;
 }
-/* Subtle 5/5 Quiz confetti burst */
+
 .quiz-finish {
   position: relative;
   overflow: hidden;
@@ -2528,7 +2514,6 @@ body.mode-widescreen .recap-foot-val {
   font-weight: 800;
 }
 
-/* Prompt Builder */
 .builder-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -2637,7 +2622,6 @@ body.mode-widescreen .recap-foot-val {
   font-size: 0.84rem;
 }
 
-/* Anatomy Cards */
 .anatomy-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2719,7 +2703,6 @@ body.mode-widescreen .recap-foot-val {
   }
 }
 
-/* Top Tools Collage (exact adaptation of Figma Story/top-albums) */
 .albums-layout {
   gap: 10px;
 }
@@ -2855,7 +2838,6 @@ body.mode-widescreen .recap-foot-val {
   line-height: 1.25;
 }
 
-/* Widescreen scaling for Top Tools Collage */
 body.mode-widescreen .albums-layout {
   display: grid;
   grid-template-columns: 380px 1fr;
@@ -2889,7 +2871,6 @@ body.mode-widescreen .albums-layout .micro-note {
   grid-column: 1 / -1;
 }
 
-/* Prompt Twin Slide (exact adaptation of Figma Story/audio-twin) */
 .twin-layout {
   position: relative;
   z-index: 2;
@@ -2982,7 +2963,6 @@ body.mode-widescreen .albums-layout .micro-note {
   z-index: 1;
 }
 
-/* Widescreen scaling for Prompt Twin */
 body.mode-widescreen .twin-orb {
   width: 148px;
   height: 148px;
@@ -3015,7 +2995,6 @@ body.mode-widescreen .twin-horizon {
   height: 280px;
 }
 
-/* Reduced motion support (ui-ux-pro-max High severity) */
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob,
   .aurora-ring,
@@ -3059,7 +3038,6 @@ body.mode-widescreen .twin-horizon {
   }
 }
 
-/* Print / Díptico export helper */
 @media print {
   .topbar,
   .side-arrow,
